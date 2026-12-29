@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java 17, OOP, Concurrency & Streams Interview Q&A</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+      color: #475569;
+    }
+    .badge {
+      background: #e0f2fe;
+      color: #0284c7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 60px;
+    }
+    .card {
+      max-width: 1060px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 40px 50px;
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+    }
+    .topic {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #0284c7;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .question {
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+    .answer {
+      font-size: 19px;
+      line-height: 1.55;
+      color: #334155;
+    }
+    .answer ul {
+      margin-left: 24px;
+      margin-top: 8px;
+    }
+    .answer li {
+      margin-bottom: 6px;
+    }
+    code {
+      font-family: "Fira Code", "JetBrains Mono", Menlo, monospace;
+      background: #f1f5f9;
+      color: #be123c;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      border: 1px solid #e2e8f0;
+    }
+    pre {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-top: 12px;
+      font-family: "Fira Code", "JetBrains Mono", Menlo, monospace;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #0f172a;
+      overflow-x: auto;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+    button {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #0369a1; }
+    .hint { color: #64748b; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div id="topic-top" class="badge">Java Interview</div>
+    <div id="counter">1 / 44</div>
+  </div>
+
+  <div class="stage">
+    <div class="card">
+      <div id="topic" class="topic">Intro</div>
+      <div id="question" class="question"></div>
+      <div id="answer" class="answer"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="prev()">← Previous</button>
+    <div class="hint">Use <b>← / →</b> Arrow keys or <b>Space</b> to navigate • Press <b>F11</b> / Fullscreen to record</div>
+    <button onclick="next()">Next →</button>
+  </div>
+
+  <script>
+    const slides = [
+      { cat: "Intro", q: "Java 17, OOP, Concurrency & Streams Interview Q&A", a: "21 high-frequency Java interview questions with clear, practical answers. Let's get started!" },
+
+      // 1. Core Java & Language Features
+      { cat: "Core Java & Language Features", q: "1. What are the new features in Java 17?", a: "Java 17 is an LTS (Long-Term Support) release with major language & JVM improvements:<ul><li><b>Sealed Classes:</b> Control which classes can extend/implement a type using <code>sealed</code> and <code>permits</code>.</li><li><b>Pattern Matching for switch (Preview):</b> Match types directly in <code>switch</code> cases without manual casting.</li><li><b>Records & Text Blocks:</b> Standardized immutable data classes and multi-line strings (<code>\"\"\"</code>).</li><li><b>Strong Encapsulation:</b> Internal JDK APIs are strongly encapsulated by default for better security.</li></ul><pre>sealed class Shape permits Circle, Square {}\nfinal class Circle extends Shape {}\nString json = \"\"\"\n    { \"version\": \"Java 17 LTS\" }\n    \"\"\";</pre>" },
+      { cat: "Core Java & Language Features", q: "2. What is the var keyword? Can we use it as a generic type?", a: "Introduced in <b>Java 10</b>, <code>var</code> provides <b>local variable type inference</b>—the compiler infers the type from the right-hand side at compile time (it is still statically typed).<br><br><b>Restrictions:</b> You <b>cannot</b> use <code>var</code> as a generic type (<code>List&lt;var&gt;</code>), class field, method parameter, return type, or without an initializer (<code>var x;</code>).<pre>var names = List.of(\"Alice\", \"Bob\"); // Inferred as List&lt;String&gt;\n// List&lt;var&gt; invalid = new ArrayList&lt;&gt;(); // Compile-time error</pre>" },
+      { cat: "Core Java & Language Features", q: "3. What is an effectively final variable in Java?", a: "A local variable that is <b>never reassigned</b> after its initial assignment—even if you don't write the <code>final</code> keyword.<br><br><b>Why it matters:</b> Lambdas and anonymous inner classes can only capture local variables that are <code>final</code> or <b>effectively final</b> (because lambdas capture values, not mutable stack references).<pre>int discount = 10; // Effectively final\nList&lt;Integer&gt; finalPrices = prices.stream()\n    .map(p -&gt; p - discount) // Allowed!\n    .toList();\n// discount = 20; // Uncommenting this breaks the lambda!</pre>" },
+      { cat: "Core Java & Language Features", q: "4. What is a Record class? How do we store query results in a Record list and fetch the first record?", a: "A <code>record</code> (Java 16+) is a concise, <b>immutable data carrier</b>. The compiler automatically generates: private final fields, canonical constructor, getter methods (e.g., <code>id()</code>, <code>name()</code>), <code>equals()</code>, <code>hashCode()</code>, and <code>toString()</code>.<pre>public record UserDto(Long id, String name) {}\n\nList&lt;UserDto&gt; users = userRepository.findAllUsers();\nUserDto firstUser = users.stream().findFirst().orElse(null);\n// Or safely check: if (!users.isEmpty()) users.get(0);</pre>" },
+      { cat: "Core Java & Language Features", q: "5. What is an Optional class?", a: "<code>Optional&lt;T&gt;</code> (Java 8) is a container object that may or may not hold a non-null value. It forces callers to explicitly handle the absence of a value, reducing <code>NullPointerException</code>s.<ul><li><code>Optional.of(val)</code>: Throws NPE if null.</li><li><code>Optional.ofNullable(val)</code>: Safe for null values.</li><li><code>orElse()</code> / <code>orElseGet()</code> / <code>orElseThrow()</code>: Provide fallbacks.</li></ul><pre>Optional&lt;String&gt; userOpt = Optional.ofNullable(findUserName(id));\nString name = userOpt.map(String::toUpperCase).orElse(\"GUEST\");</pre>" },
+      { cat: "Core Java & Language Features", q: "6. What is a Checked Exception? What are its advantages and disadvantages?", a: "Checked exceptions are checked at <b>compile time</b> (subclasses of <code>Exception</code> excluding <code>RuntimeException</code>, e.g., <code>IOException</code>, <code>SQLException</code>). You must either catch them or declare <code>throws</code>.<ul><li><b>Advantage:</b> Forces developers to handle recoverable failures explicitly, making code safer.</li><li><b>Disadvantage:</b> Adds boilerplate <code>try-catch</code> blocks, clutters method signatures, and doesn't play cleanly with Java 8 Streams/Lambdas.</li></ul><pre>public String readConfig() throws IOException {\n    return Files.readString(Path.of(\"config.yml\"));\n}</pre>" },
+      { cat: "Core Java & Language Features", q: "7. What is exception handling? What is a ControllerAdvice?", a: "<b>Exception handling</b> is the mechanism to catch and recover from runtime errors using <code>try-catch-finally</code>, <code>throw</code>, and <code>throws</code>.<br><br><b>@ControllerAdvice / @RestControllerAdvice</b> (Spring) is a specialization of <code>@Component</code> that acts as a <b>global interceptor</b> for exceptions thrown by any <code>@Controller</code> or <code>@RestController</code>, keeping error-handling logic centralized.<pre>@RestControllerAdvice\npublic class GlobalExceptionHandler {\n    @ExceptionHandler(UserNotFoundException.class)\n    public ResponseEntity&lt;ErrorDto&gt; handleNotFound(UserNotFoundException ex) {\n        return ResponseEntity.status(HttpStatus.NOT_FOUND)\n            .body(new ErrorDto(404, ex.getMessage()));\n    }\n}</pre>" },
+      { cat: "Core Java & Language Features", q: "8. Reverse a string without using predefined methods.", a: "We iterate from the last index (<code>length() - 1</code>) down to <code>0</code> and append each character (using <code>charAt()</code> or a <code>char[]</code> two-pointer swap for O(n) efficiency).<pre>// Two-pointer approach (O(n) time, in-place on char array)\nchar[] chars = \"Java\".toCharArray();\nint left = 0, right = chars.length - 1;\nwhile (left &lt; right) {\n    char temp = chars[left];\n    chars[left++] = chars[right];\n    chars[right--] = temp;\n}\nString reversed = new String(chars); // \"avaJ\"</pre>" },
+      { cat: "Core Java & Language Features", q: "9. Can we keep HashMap keys mutable? Why and why not?", a: "<b>Technically yes, but you should NEVER do it.</b><br><br><code>HashMap</code> uses the key's <code>hashCode()</code> to decide which bucket to store the entry in. If you mutate the key after insertion, its <code>hashCode()</code> changes—so <code>map.get(key)</code> will search the wrong bucket and return <code>null</code>, causing data loss and memory leaks. That's why <code>String</code> and <code>Integer</code> (immutable) are ideal keys.<pre>Employee key = new Employee(1, \"Raj\");\nmap.put(key, \"Developer\");\nkey.setId(99); // Mutated! hashCode() changed\nmap.get(key);  // Returns null!</pre>" },
+
+      // 2. Interfaces & OOP
+      { cat: "Interfaces & OOP", q: "10. Is it possible to write private methods in an interface?", a: "<b>Yes</b> (Java 9+). Used to share helper logic between <code>default</code> and <code>static</code> methods.<pre>interface Logger {\n    default void logInfo() { log(\"INFO\"); }\n    private void log(String level) { System.out.println(level); }\n}</pre>" },
+      { cat: "Interfaces & OOP", q: "11. How many types of methods can we write in an interface?", a: "Up to <b>5 types</b> (Java 9+):<ul><li><code>abstract</code> methods (implicitly public)</li><li><code>default</code> methods</li><li><code>static</code> methods</li><li><code>private</code> methods</li><li><code>private static</code> methods</li></ul>" },
+      { cat: "Interfaces & OOP", q: "12. What happens if two interfaces have identical default methods and a class implements both? How to fix it?", a: "The compiler throws a <b>compile-time error</b> (diamond problem).<br><br><b>Fix:</b> Override the method in the implementing class and explicitly choose one (or write custom logic):<pre>@Override\npublic void show() {\n    InterfaceA.super.show();\n}</pre>" },
+      { cat: "Interfaces & OOP", q: "13. Explain the SOLID design principles.", a: "<ul><li><b>S</b> – Single Responsibility: One class, one reason to change.</li><li><b>O</b> – Open/Closed: Open for extension, closed for modification.</li><li><b>L</b> – Liskov Substitution: Subtypes must be substitutable for base types.</li><li><b>I</b> – Interface Segregation: Prefer small, specific interfaces.</li><li><b>D</b> – Dependency Inversion: Depend on abstractions, not concretions.</li></ul>" },
+      { cat: "Interfaces & OOP", q: "14. What is Liskov Substitution Principle? If we can replace parent with subclass, why do we need inheritance?", a: "<b>LSP:</b> A subclass should be usable anywhere its parent class is expected without breaking behavior.<br><br><b>Why inheritance?</b> Inheritance gives us <b>code reuse</b>, <b>polymorphism</b> (writing generic code against the parent type), and a clean <b>IS-A</b> hierarchy." },
+      { cat: "Interfaces & OOP", q: "15. Explain and implement the Factory design pattern.", a: "A creational pattern that delegates object instantiation to a factory method.<pre>interface Shape { void draw(); }\nclass Circle implements Shape { public void draw() { System.out.println(\"Circle\"); } }\nclass ShapeFactory {\n    public static Shape getShape(String type) {\n        if (\"CIRCLE\".equalsIgnoreCase(type)) return new Circle();\n        throw new IllegalArgumentException(\"Unknown shape\");\n    }\n}</pre>" },
+
+      // 3. Concurrency & Multithreading
+      { cat: "Concurrency & Multithreading", q: "16. Difference between synchronized keyword and ReentrantLock. What is the trade-off?", a: "<ul><li><code>synchronized</code>: Built-in, acquires/releases lock automatically, simpler, but cannot interrupt a waiting thread or set a timeout.</li><li><code>ReentrantLock</code>: Explicit <code>lock()</code> / <code>unlock()</code>, supports <code>tryLock(timeout)</code>, fairness policy, and multiple <code>Condition</code> objects.</li><li><b>Trade-off:</b> <code>ReentrantLock</code> gives more control, but if you forget <code>unlock()</code> in a <code>finally</code> block, it causes a deadlock.</li></ul><pre>Lock lock = new ReentrantLock(true); // fair lock\nif (lock.tryLock()) {\n    try { /* critical section */ } finally { lock.unlock(); }\n}</pre>" },
+      { cat: "Concurrency & Multithreading", q: "17. What is a volatile keyword?", a: "<code>volatile</code> guarantees <b>visibility</b> across threads (and prevents instruction reordering): every read/write goes directly to <b>main memory</b> instead of thread-local CPU caches.<br><br><b>Limitation:</b> It does <b>not</b> guarantee atomicity for compound operations like <code>count++</code>.<pre>private volatile boolean running = true;\npublic void stop() { running = false; } // Immediately visible to all threads</pre>" },
+      { cat: "Concurrency & Multithreading", q: "18. Difference between volatile and Atomic classes (AtomicInteger, etc.)?", a: "<ul><li><code>volatile</code>: Guarantees <b>visibility</b> only. Compound operations (<code>count++</code> = read + increment + write) are still not thread-safe.</li><li><code>AtomicInteger</code> / <code>AtomicReference</code>: Uses hardware-level <b>CAS (Compare-And-Swap)</b> to guarantee both <b>visibility</b> and <b>atomicity</b> without heavy locking.</li></ul><pre>AtomicInteger count = new AtomicInteger(0);\ncount.incrementAndGet(); // Atomic &amp; thread-safe!</pre>" },
+      { cat: "Concurrency & Multithreading", q: "19. Explain CompletableFuture methods.", a: "<code>CompletableFuture</code> (Java 8) enables non-blocking, asynchronous programming:<ul><li><code>supplyAsync()</code> / <code>runAsync()</code>: Run tasks in <code>ForkJoinPool</code> (with/without return value).</li><li><code>thenApply()</code> / <code>thenAccept()</code>: Transform or consume the result.</li><li><code>thenCompose()</code> / <code>thenCombine()</code>: Chain dependent futures or combine two independent futures.</li><li><code>exceptionally()</code> / <code>handle()</code>: Recover from async exceptions.</li></ul><pre>CompletableFuture.supplyAsync(() -&gt; fetchPrice())\n    .thenApply(p -&gt; p * 0.9)\n    .exceptionally(ex -&gt; 0.0)\n    .thenAccept(System.out::println);</pre>" },
+
+      // 4. Streams & Functional Programming
+      { cat: "Streams & Functional Programming", q: "20. Difference between Stream and Parallel Stream? Have you used Parallel Stream in a real project?", a: "<ul><li><b>Stream:</b> Processes elements sequentially on a <b>single thread</b>, preserving order.</li><li><b>Parallel Stream:</b> Splits data into chunks using <code>Spliterator</code> and processes them across multiple threads in <code>ForkJoinPool.commonPool()</code>.</li><li><b>Real project:</b> Great for CPU-intensive work on large datasets (e.g., 100k+ records), but <b>avoided</b> for I/O calls, small lists, or shared mutable state due to thread-pool contention.</li></ul><pre>long count = largeList.parallelStream()\n    .filter(item -&gt; item.isActive())\n    .count();</pre>" },
+      { cat: "Streams & Functional Programming", q: "21. Stream map() vs flatMap().", a: "<ul><li><code>map()</code>: <b>One-to-one</b> transformation—each element maps to exactly one output (<code>Stream&lt;T&gt; → Stream&lt;R&gt;</code>).</li><li><code>flatMap()</code>: <b>One-to-many</b> transformation + <b>flattens</b> nested streams/collections into a single stream (<code>Stream&lt;List&lt;T&gt;&gt; → Stream&lt;T&gt;</code>).</li></ul><pre>List&lt;List&lt;String&gt;&gt; nested = List.of(List.of(\"A\", \"B\"), List.of(\"C\"));\nList&lt;String&gt; flat = nested.stream().flatMap(List::stream).toList();\n// Result: [\"A\", \"B\", \"C\"]</pre>" },
+
+      { cat: "Outro", q: "Thanks for Watching!", a: "If you found this helpful, please <b>Like, Share, and Subscribe</b>! See you in the next video." }
+    ];
+
+    let idx = 0;
+    const deck = [];
+    slides.forEach((s) => {
+      if (s.cat === "Intro" || s.cat === "Outro") {
+        deck.push({ ...s, showAnswer: true });
+      } else {
+        deck.push({ ...s, showAnswer: false });
+        deck.push({ ...s, showAnswer: true });
+      }
+    });
+
+    function render() {
+      const s = deck[idx];
+      document.getElementById("topic-top").textContent = s.cat;
+      document.getElementById("topic").textContent = s.cat;
+      document.getElementById("counter").textContent = `${idx + 1} / ${deck.length}`;
+      document.getElementById("question").innerHTML = s.q;
+      const ansEl = document.getElementById("answer");
+      if (s.showAnswer) {
+        ansEl.innerHTML = s.a;
+        ansEl.style.display = "block";
+      } else {
+        ansEl.innerHTML = "";
+        ansEl.style.display = "none";
+      }
+    }
+    function next() { if (idx < deck.length - 1) { idx++; render(); } }
+    function prev() { if (idx > 0) { idx--; render(); } }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") next();
+      if (e.key === "ArrowLeft") prev();
+    });
+    render();
+  </script>
+</body>
+</html>

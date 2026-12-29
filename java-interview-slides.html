@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Core Java Interview Questions & Answers</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+      color: #475569;
+    }
+    .badge {
+      background: #e0f2fe;
+      color: #0284c7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 60px;
+    }
+    .card {
+      max-width: 1000px;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 48px 56px;
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+    }
+    .topic {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #0284c7;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .question {
+      font-size: 34px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 28px;
+    }
+    .answer {
+      font-size: 22px;
+      line-height: 1.6;
+      color: #334155;
+    }
+    .answer ul {
+      margin-left: 24px;
+      margin-top: 10px;
+    }
+    .answer li {
+      margin-bottom: 8px;
+    }
+    code {
+      font-family: "Fira Code", "JetBrains Mono", Menlo, monospace;
+      background: #f1f5f9;
+      color: #be123c;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      border: 1px solid #e2e8f0;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+    button {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #0369a1; }
+    .hint { color: #64748b; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div id="topic-top" class="badge">Core Java</div>
+    <div id="counter">1 / 74</div>
+  </div>
+
+  <div class="stage">
+    <div class="card">
+      <div id="topic" class="topic">Intro</div>
+      <div id="question" class="question"></div>
+      <div id="answer" class="answer"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="prev()">← Previous</button>
+    <div class="hint">Use <b>← / →</b> Arrow keys or <b>Space</b> to navigate • Press <b>F11</b> / Fullscreen to record</div>
+    <button onclick="next()">Next →</button>
+  </div>
+
+  <script>
+    const slides = [
+      { t: "0:00", cat: "Intro", q: "Core Java Interview Questions & Answers", a: "Most requested Core Java interview questions. Subscribe to the channel for more content!" },
+      { t: "0:08", cat: "Exception Handling", q: "1. What happens if a return statement is inside try or catch? Does finally still execute?", a: "Yes, the <code>finally</code> block executes even if a <code>return</code> statement is used in <code>try</code> or <code>catch</code>, ensuring cleanup code always runs." },
+      { t: "0:24", cat: "Exception Handling", q: "2. Can we execute a program without a catch block? How to use try and finally together?", a: "Yes, we can use <code>try</code> with <code>finally</code> without a <code>catch</code> block to ensure cleanup occurs even if the exception propagates up." },
+      { t: "0:39", cat: "Exception Handling", q: "3. How does try-catch-finally affect Java application performance?", a: "It affects performance slightly due to the overhead of managing exceptions, but it is minimal unless exceptions are thrown frequently." },
+      { t: "0:55", cat: "Exception Handling", q: "4. When will the finally block NOT execute?", a: "The <code>finally</code> block will NOT execute if the JVM exits via <code>System.exit()</code> during <code>try</code> or <code>catch</code> execution." },
+      { t: "1:07", cat: "Exception Handling", q: "5. Can we write multiple finally blocks in Java?", a: "No, each <code>try</code> block can have only one <code>finally</code> block." },
+      { t: "1:18", cat: "Exception Handling", q: "6. How to handle multiple exceptions in a single catch block?", a: "Separate them with a pipe symbol (<code>|</code>):<br><br><code>catch (IOException | SQLException e) { ... }</code>" },
+      { t: "2:36", cat: "JVM, JRE & JDK", q: "7. Can a Java application run without installing the JRE?", a: "Standard Java apps need the JRE. However, <code>jlink</code> (Java 9+) bundles a minimal JRE with your app, and <b>GraalVM</b> can build a native image that runs without a JRE." },
+      { t: "3:02", cat: "JVM, JRE & JDK", q: "8. Is it possible to have the JDK installed without the JRE?", a: "No, the JDK contains the JRE, as it includes essential components for running and developing Java applications." },
+      { t: "3:16", cat: "Garbage Collection", q: "9. What algorithms does the JVM use for Garbage Collection?", a: "Mark-Sweep, Mark-Compact, and Generational Copying, depending on the garbage collector chosen." },
+      { t: "3:28", cat: "Garbage Collection", q: "10. How can a memory leak occur in Java despite automatic GC?", a: "When objects are no longer needed but are still referenced by other reachable objects, preventing the GC from reclaiming their memory." },
+      { t: "3:43", cat: "OOP Basics", q: "11. Is Java a 100% object-oriented programming language?", a: "No, because it uses primitive types like <code>int</code>, <code>char</code>, <code>boolean</code>, etc., which are not objects." },
+      { t: "3:58", cat: "OOP Basics", q: "12. What are the advantages of Java being partially object-oriented?", a: "Primitive types help Java run faster and use less memory, and allow Java to work well with systems that are not fully object-oriented." },
+      { t: "4:16", cat: "OOP Basics", q: "13. What is the use of OOP in enterprise projects?", a: "It makes large codebases easier to handle, organize, update, scale, and reuse—saving time and effort." },
+      { t: "4:34", cat: "Core Java", q: "14. Explain public static void main(String[] args)", a: "<ul><li><code>public</code>: Accessible from anywhere</li><li><code>static</code>: No object needed to call it</li><li><code>void</code>: Returns no value</li><li><code>main</code>: Entry point method name</li><li><code>String[] args</code>: Holds command-line arguments</li></ul>" },
+      { t: "5:05", cat: "Core Java", q: "15. What happens if we don't declare main as static?", a: "The JVM won't be able to launch the Java application." },
+      { t: "5:16", cat: "Core Java", q: "16. Can we override the main method?", a: "No, <code>static</code> methods belong to the class, not an object, so they cannot be overridden." },
+      { t: "5:36", cat: "Core Java", q: "17. Can we overload the main method?", a: "Yes, by changing its parameters. However, the JVM will only call the original <code>main(String[] args)</code>." },
+      { t: "5:47", cat: "Data Types", q: "18. Can primitive data types be null?", a: "No, they have default values (<code>0</code> for <code>int</code>, <code>false</code> for <code>boolean</code>, <code>0.0</code> for <code>double</code>) and must always have a value." },
+      { t: "6:00", cat: "Core Java", q: "19. Can we declare pointers in Java?", a: "No, Java does not support pointers to keep the language more secure." },
+      { t: "6:12", cat: "Wrapper Classes", q: "20. Why do we use Wrapper classes in Collections?", a: "Collections like <code>ArrayList</code> and <code>HashMap</code> only hold objects, not primitives. Wrapper classes (<code>Integer</code>, <code>Boolean</code>, <code>Double</code>) wrap primitives as objects." },
+      { t: "6:32", cat: "Wrapper Classes", q: "21. Difference between Autoboxing and Unboxing?", a: "<b>Autoboxing:</b> Converts primitive <code>int</code> → <code>Integer</code>.<br><b>Unboxing:</b> Converts <code>Integer</code> → primitive <code>int</code>." },
+      { t: "6:48", cat: "Wrapper Classes", q: "22. Where could autoboxing lead to unexpected behavior?", a: "Comparing two <code>Integer</code> instances with <code>==</code> can return <code>false</code> because <code>==</code> compares object references, not values." },
+      { t: "7:02", cat: "Wrapper Classes", q: "23. When can autoboxing/unboxing cause a NullPointerException?", a: "When unboxing a <code>null</code> object—for example, assigning <code>null</code> to an <code>Integer</code> and using it where an <code>int</code> is expected." },
+      { t: "7:18", cat: "Strings", q: "24. When is using the String Pool NOT beneficial?", a: "When there are many unique strings, as checking and storing every unique string in the pool adds overhead." },
+      { t: "7:31", cat: "Strings", q: "25. When is StringBuffer better than String?", a: "When performing frequent string modifications in a multithreaded environment, because <code>StringBuffer</code> is mutable and thread-safe." },
+      { t: "7:59", cat: "Packages", q: "26. Why do we organize classes into packages?", a: "Organizing classes into packages makes it easier to locate related classes and manage large programs." },
+      { t: "8:03", cat: "Encapsulation", q: "27. Why use getters and setters instead of public fields?", a: "They let us control how values are set/accessed, add validation, and change internal storage without affecting other code." },
+      { t: "8:22", cat: "Access Modifiers", q: "28. Can a top-level class be private or protected?", a: "No, it would restrict access and make the class unusable from any other class." },
+      { t: "8:38", cat: "Classes", q: "29. Can a class have no methods or fields?", a: "Yes, it can still be used to create objects, though those objects will have no specific state or behavior." },
+      { t: "8:51", cat: "Design Patterns", q: "30. How do we create a Singleton class?", a: "1. Make the constructor <code>private</code>.<br>2. Create a <code>private static</code> instance.<br>3. Provide a <code>public static</code> method to return it (use <code>synchronized</code> or static initializer for thread safety)." },
+      { t: "9:25", cat: "Constructors", q: "31. Can we use a private constructor?", a: "Yes, mostly in classes with only <code>static</code> methods/fields, or in the Singleton pattern." },
+      { t: "9:41", cat: "Constructors", q: "32. Can constructors be overloaded?", a: "Yes, a class can have multiple constructors with different parameter lists." },
+      { t: "9:54", cat: "Immutability", q: "33. Why are immutable objects useful for concurrent programming?", a: "They can be safely shared between threads without needing synchronization." },
+      { t: "10:03", cat: "Immutability", q: "34. How can we create an immutable class?", a: "1. Declare class as <code>final</code>.<br>2. Make all fields <code>private</code> and <code>final</code>.<br>3. No setter methods.<br>4. Initialize all fields via constructor." },
+      { t: "10:19", cat: "Inheritance", q: "35. Can a class extend itself?", a: "No, attempting to extend itself causes a compilation error." },
+      { t: "10:27", cat: "Inheritance", q: "36. Why is multiple inheritance not possible with classes?", a: "It causes complexity and conflicts when two parent classes have methods with the same signature." },
+      { t: "10:36", cat: "Polymorphism", q: "37. How does method overloading relate to polymorphism?", a: "Using the same method name with different parameters in the same class is compile-time polymorphism." },
+      { t: "10:49", cat: "Polymorphism", q: "38. What is dynamic method dispatch?", a: "Java decides which overridden method to call at runtime based on the actual object type." },
+      { t: "11:01", cat: "Constructors", q: "39. Can constructors be polymorphic?", a: "No, constructors can be overloaded, but they don't behave polymorphically based on object type." },
+      { t: "11:13", cat: "Abstraction", q: "40. Example of abstraction in Java libraries?", a: "The <code>List</code> interface: we use it without needing to know if it's backed by an <code>ArrayList</code> or <code>LinkedList</code>." },
+      { t: "11:27", cat: "Abstraction", q: "41. What happens if a class includes an abstract method?", a: "The class itself must be declared <code>abstract</code>, and you cannot instantiate it directly." },
+      { t: "11:39", cat: "Abstraction", q: "42. How does abstraction help achieve loose coupling?", a: "It hides complex implementation details and only exposes what's necessary, keeping components independent." },
+      { t: "11:54", cat: "OOP", q: "43. When to use an interface vs extending a class?", a: "Use an <code>interface</code> to define a contract of methods. Use <code>extends</code> to inherit and modify properties/behaviors from an existing class." },
+      { t: "12:11", cat: "Interfaces", q: "44. How do you achieve multiple inheritance using interfaces?", a: "A class can implement multiple interfaces at once, combining multiple sets of capabilities." },
+      { t: "12:26", cat: "Interfaces", q: "45. Can an interface contain static methods?", a: "Yes, and they can be called without creating an instance of the implementing class." },
+      { t: "12:38", cat: "Encapsulation", q: "46. How does encapsulation improve security and integrity?", a: "It hides sensitive data and restricts direct access, preventing accidental or unwanted modifications." },
+      { t: "12:52", cat: "Overloading", q: "47. How does the compiler decide which overloaded method to call?", a: "It checks the number and types of arguments provided and picks the best match." },
+      { t: "13:06", cat: "Overloading", q: "48. Can we overload methods that differ only by return type?", a: "No, overloaded methods must differ by their parameter list." },
+      { t: "13:17", cat: "Overloading", q: "49. What are the rules for method overloading?", a: "Parameters must differ in number, data type, or order." },
+      { t: "13:26", cat: "Overriding", q: "50. What are the rules for method overriding?", a: "The subclass method must have the same name, return type, and parameters as the parent class method." },
+      { t: "13:41", cat: "Overriding", q: "51. How does @Override influence method overriding?", a: "It tells the compiler the method is meant to override a parent method, catching mistakes at compile time." },
+      { t: "13:57", cat: "Overriding", q: "52. What if a superclass method is overridden by multiple subclasses?", a: "Each subclass will have its own version of that method." },
+      { t: "14:10", cat: "Keywords", q: "53. What if you use super in a class without a superclass?", a: "A compilation error occurs. <code>super</code> is only applicable within subclasses to refer to superclass members." },
+      { t: "14:25", cat: "Keywords", q: "54. Can this or super be used in a static method?", a: "No, because <code>static</code> methods belong to the class, not an object instance." },
+      { t: "14:42", cat: "Keywords", q: "55. How does super play a role in polymorphism?", a: "It lets a subclass reuse or extend parent class methods, enabling polymorphic behavior." },
+      { t: "14:55", cat: "Static", q: "56. Can a static block throw an exception?", a: "Yes, but it must be handled within the block itself." },
+      { t: "15:05", cat: "Static", q: "57. Can we override static methods?", a: "No, overriding uses dynamic binding at runtime, whereas <code>static</code> methods are bound at compile time." },
+      { t: "15:15", cat: "Static", q: "58. Can we print to console without main?", a: "Prior to Java 8, yes (via <code>static</code> block). From Java 8 onwards, it is not possible." },
+      { t: "15:26", cat: "Final", q: "59. Common use cases for final variables?", a: "Defining constants, method parameters, and local variables used in lambdas or anonymous inner classes." },
+      { t: "15:40", cat: "Final", q: "60. How does final contribute to immutability and thread safety?", a: "It ensures a variable's value or reference cannot be changed once assigned, preventing concurrency issues." },
+      { t: "15:55", cat: "Java 8", q: "61. Can a functional interface extend another interface?", a: "Yes, as long as the parent interface only contains <code>static</code> and <code>default</code> methods (keeping only 1 abstract method)." },
+      { t: "16:10", cat: "Collections", q: "62. Algorithms used by Arrays.sort() and Collections.sort()?", a: "<code>Arrays.sort()</code>: Dual-Pivot Quicksort (primitives) & TimSort (objects).<br><code>Collections.sort()</code>: TimSort (Merge Sort + Insertion Sort)." },
+      { t: "16:28", cat: "Collections", q: "63. When is TreeSet better than HashSet?", a: "When you need elements stored in sorted order." },
+      { t: "16:43", cat: "HashMap", q: "64. Explain the internal working of HashMap.", a: "Stores key-value pairs in an array of buckets using a hash function. Collisions in the same bucket are handled via a linked list or balanced tree." },
+      { t: "17:05", cat: "HashMap", q: "65. What happens when two keys have the same hashCode?", a: "They end up in the same bucket and are linked together inside that bucket." },
+      { t: "17:17", cat: "HashMap", q: "66. What changed in HashMap in Java 8?", a: "When too many items land in the same bucket, the linked list turns into a balanced tree (Red-Black Tree) to speed up searching." },
+      { t: "17:38", cat: "Concurrency", q: "67. How does ConcurrentHashMap improve performance?", a: "It allows multiple threads to access and modify different parts of the map simultaneously, reducing wait times." },
+      { t: "17:52", cat: "Design Patterns", q: "68. How do design patterns affect performance?", a: "They can add slight complexity, but they improve architecture and maintainability—outweighing the initial cost." },
+      { t: "18:06", cat: "Design Patterns", q: "69. Which design pattern manages database connections efficiently?", a: "The <b>Singleton</b> pattern, ensuring a shared connection instance is reused efficiently." },
+      { t: "18:17", cat: "Multithreading", q: "70. How to handle two threads updating the same data structure?", a: "Use <code>synchronized</code> blocks or methods so only one thread accesses the data structure at a time." },
+      { t: "18:31", cat: "Multithreading", q: "71. Can we start a thread twice?", a: "No, attempting to restart a thread throws an <code>IllegalThreadStateException</code>." },
+      { t: "18:41", cat: "Networking", q: "72. Can we create a server in Java without Spring?", a: "Yes, using Java SE APIs like <code>ServerSocket</code> (TCP) or <code>HttpServer</code> (HTTP)." },
+      { t: "18:57", cat: "Outro", q: "Thanks for Watching!", a: "If you found this helpful, please <b>Like, Share, and Subscribe</b>! See you in the next video." }
+    ];
+
+    let idx = 0;
+    function render() {
+      const s = slides[idx];
+      document.getElementById("topic-top").textContent = s.cat;
+      document.getElementById("topic").textContent = s.cat;
+      document.getElementById("counter").textContent = `${idx + 1} / ${slides.length}`;
+      document.getElementById("question").innerHTML = s.q;
+      document.getElementById("answer").innerHTML = s.a;
+    }
+    function next() { if (idx < slides.length - 1) { idx++; render(); } }
+    function prev() { if (idx > 0) { idx--; render(); } }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") next();
+      if (e.key === "ArrowLeft") prev();
+    });
+    render();
+  </script>
+</body>
+</html>
